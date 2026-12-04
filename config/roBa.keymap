@@ -480,7 +480,7 @@
             bindings = <
 &kp Q                    &kp W    &kp E           &kp R     &kp T                                                                     &kp Y           &kp U  &kp I                    &kp O    &kp P
 &kp A                    &kp S    &kp D           &kp F     &kp G                               &kp C_MUTE           &kp RETURN       &kp H           &kp J  &tap_key_hold_layer 5 K      &kp L    &kp SQT
-&kp Z                    &kp X    &kp C           &kp V     &kp B                               &kp MINUS                &lt 1 SEMI       &kp N           &kp M  &tap_key_hold_layer 5 COMMA  &kp DOT  &kp SLASH
+&kp Z                    &kp X    &kp C           &kp V     &kp B                               &kp MINUS                &lt 1 SEMI       &kp N           &kp M  &kp COMMA                    &kp DOT  &kp SLASH
 &mt LEFT_CONTROL ESCAPE  &kp TAB  &kp F18         &mkp MB1  &sk LEFT_COMMAND                    &lt_num 6 SPACE          &lt_bspc 2 BACKSPACE  &sk LEFT_SHIFT                                           &kp LG(LEFT_BRACKET)
             >;
 
@@ -537,13 +537,18 @@
          * 25/11/2026: cliques duplicados uma linha abaixo. Clique esquerdo no J
          * e no M, clique direito (mouse_letter) no L e no ponto, segurar pra
          * scroll no K e na virgula (esses dois na base).
-         * Na Num (camada 6, acima desta) M, virgula e ponto sao N1, N2 e N3. */
+         * Na Num (camada 6, acima desta) M, virgula e ponto sao N1, N2 e N3.
+         *
+         * 04/12/2026: duplicata da linha de baixo desfeita a pedido do Matheus.
+         * M, virgula e ponto voltam a ser so letra e pontuacao (MOUSE = &trans,
+         * virgula da base = &kp COMMA sem hold de scroll). Ficam J, L e o hold
+         * de scroll no K. */
 
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans  &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &trans  &mouse_letter MB2 L    &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &trans  &mouse_letter MB2 DOT  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &trans  &trans                 &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                         &trans
             >;
 
