@@ -34,8 +34,28 @@
 
 &sk { quick-release; };
 
+/* Automouse (04/12/2026): saiu do driver (automouse-layer = <4>) e foi pro
+ * temp-layer nativo do ZMK. Motivo: o do driver so desliga pelo tempo. Este
+ * desliga NA HORA quando qualquer tecla fora das excluidas e apertada, entao
+ * digitar logo depois de mexer no trackball devolve o J pra letra.
+ * Excluidas (nao cancelam): J 18, K 19 (scroll), L 20, Ctrl 34, Cmd 38,
+ * Shift 41, pra Cmd/Shift+clique e scroll funcionarem.
+ * 2000 = tempo depois do ultimo movimento. require-prior-idle 150 = nao arma
+ * se teve tecla nos ultimos 150 ms (vibracao de digitacao).
+ * Custo: o MOVEMENT_THRESHOLD do driver nao vale mais pra armar a camada.
+ * Voltar: automouse-layer = <4> abaixo e tirar o input-processors. */
+#include <input/processors.dtsi>
+
+&zip_temp_layer {
+    require-prior-idle-ms = <150>;
+    excluded-positions = <18 19 20 34 38 41>;
+};
+
+&trackball_listener {
+    input-processors = <&zip_temp_layer 4 2000>;
+};
+
 &trackball {
-    automouse-layer = <4>;
     scroll-layers = <5>;
 
     // arrows {
