@@ -471,6 +471,31 @@
 
             bindings = <&mo>, <&kp>;
         };
+
+        /* Encoder da base (04/12/2026): sem nada = seta direita/esquerda.
+         * Com Cmd segurado = seta cima/baixo. O mod-morph tira o Cmd antes de
+         * mandar a seta (sem keep-mods), entao sai seta pura, nao Cmd+seta.
+         * Giro pra cima (CW) = direita ou cima; pra baixo (CCW) = esquerda ou baixo. */
+        enc_cw: enc_cw {
+            compatible = "zmk,behavior-mod-morph";
+            label = "ENC_CW";
+            #binding-cells = <0>;
+            bindings = <&kp RIGHT_ARROW>, <&kp UP_ARROW>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+        enc_ccw: enc_ccw {
+            compatible = "zmk,behavior-mod-morph";
+            label = "ENC_CCW";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_ARROW>, <&kp DOWN_ARROW>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+        enc_arrows: enc_arrows {
+            compatible = "zmk,behavior-sensor-rotate";
+            label = "ENC_ARROWS";
+            #sensor-binding-cells = <0>;
+            bindings = <&enc_cw>, <&enc_ccw>;
+        };
     };
 
     keymap {
@@ -484,7 +509,7 @@
 &mt LEFT_CONTROL ESCAPE  &kp TAB  &kp F18         &kp TILDE &sk LEFT_COMMAND                    &lt_num 6 SPACE          &lt_bspc 2 BACKSPACE  &sk LEFT_SHIFT                                           &kp LG(LEFT_BRACKET)
             >;
 
-            sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
+            sensor-bindings = <&enc_arrows>;
         };
 
         /* ÍNDICE 1. Trocou de lugar com a Num de propósito: ver comentário na
